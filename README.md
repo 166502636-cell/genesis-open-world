@@ -4,6 +4,26 @@
 
 **Can you reproduce this coupled bath on your computer?** This CPU benchmark couples a 10 mm bath to a separate 400 µm chamber through heat transfer. The first community task is to independently check flux direction, conservation and restart reproducibility.
 
+## 你想研究什么？ / Choose a field
+
+你可以完善这个世界，也可以提出证据推翻现有假设。点击下方领域，自己命名研究方向，再用一个具体问题作标题。没有合适分类就选 00。下表描述的是开放研究范围，当前代码只实现了其中一部分。
+
+Pick a field to start an issue. Name your own direction and ask a specific question. Add more codes for interdisciplinary work. These are open fields, not claims about implemented physics.
+
+| 研究入口 / Start a proposal | 可以从这里出发 |
+|---|---|
+| [00 自由探索 / Open exploration](https://github.com/166502636-cell/genesis-open-world/issues/new?template=physics.md&title=%5BPhysics%5D%20%5B00%5D%20) | 提出全新领域，或质疑模型的基本假设 |
+| [01 基础物理 / Fundamental physics](https://github.com/166502636-cell/genesis-open-world/issues/new?template=physics.md&title=%5BPhysics%5D%20%5B01%5D%20) | 研究支配演化的规律与适用尺度 |
+| [02 物质与化学 / Matter & chemistry](https://github.com/166502636-cell/genesis-open-world/issues/new?template=physics.md&title=%5BPhysics%5D%20%5B02%5D%20) | 研究物质的性质、结构与变化 |
+| [03 环境与空间 / Environment & space](https://github.com/166502636-cell/genesis-open-world/issues/new?template=physics.md&title=%5BPhysics%5D%20%5B03%5D%20) | 研究外界条件与系统之间的相互作用 |
+| [04 复杂系统与生命起源 / Complex systems & origins of life](https://github.com/166502636-cell/genesis-open-world/issues/new?template=physics.md&title=%5BPhysics%5D%20%5B04%5D%20) | 研究自组织、信息和自主维持的判据 |
+| [05 计算科学与人工智能 / Scientific computing & AI](https://github.com/166502636-cell/genesis-open-world/issues/new?template=physics.md&title=%5BPhysics%5D%20%5B05%5D%20) | 改进计算方法，让 AI 学习物理规律 |
+| [06 观测与科学验证 / Observation & validation](https://github.com/166502636-cell/genesis-open-world/issues/new?template=physics.md&title=%5BPhysics%5D%20%5B06%5D%20) | 用实测、独立复现和反例检验模型 |
+
+例如 / Example — `[Physics] [01] [06] 热流方向能否用独立解验证？`，正文填写 `Direction: 热接触`。
+
+[浏览已有研究 / Browse issues](https://github.com/166502636-cell/genesis-open-world/issues?q=is%3Aissue) · [分类规则 / How to contribute](CONTRIBUTING.md) · [七个可选挑战 / Optional challenges](docs/research-tracks.md)
+
 ![Reference simulation](docs/reference.png)
 
 ## 五分钟上手 / Quick start

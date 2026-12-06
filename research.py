@@ -120,6 +120,34 @@ def classify(item):
         return "需人工检查", str(exc)[:100], None
 
 
+FIELDS = ["自由探索", "基础物理", "物质与化学", "环境与空间",
+          "复杂系统与生命起源", "计算科学与人工智能", "观测与科学验证"]
+
+
+def taxonomy(item):
+    codes = sorted(set(re.findall(r"\[(0[0-6])\]", item["title"]))) or ["00"]
+    match = re.search(r"(?im)^[ \t]*(?:direction|方向)[ \t]*[:：]([^\r\n]*)",
+                      item.get("body") or "")
+    name = " ".join(match[1].split()) if match else ""
+    return codes, name or "未指定"
+
+
+def field_index(rows):
+    groups = {}
+    for row in rows.values():
+        for code in row["fields"]:
+            key = code, row["direction"].casefold()
+            groups.setdefault(key, []).append(row)
+    lines = ["## 领域与自定方向 / Research directory", ""]
+    for (code, _), projects in sorted(groups.items()):
+        name = re.sub(r"[^\w .，。()+/-]", " ", projects[0]["direction"])[:80]
+        authors = {p["author"].casefold() for p in projects}
+        refs = " ".join(f"#{p['number']}" for p in projects)
+        note = " · 多人参与，建议复核分类" if len(authors) > 1 and projects[0]["direction"] != "未指定" else ""
+        lines.append(f"- {code} {FIELDS[int(code)]} / {name} · {refs}{note}")
+    return lines + ["", "## 项目 / Projects", ""]
+
+
 def sync(repo, entries, store=STORE):
     if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+",repo) or repo.split("/")[1] in (".",".."):
         raise ValueError("Invalid repository")
@@ -135,10 +163,12 @@ def sync(repo, entries, store=STORE):
             kind,reason = "重复报告",f"与 #{seen[fingerprint]} 的提交内容相同"
         elif fingerprint:
             seen[fingerprint]=number
-        rows[number] = dict(number=number,kind=kind,reason=reason,state=item["state"],
+        fields,direction = taxonomy(item)
+        rows[number] = dict(fields=fields,direction=direction,number=number,kind=kind,reason=reason,state=item["state"],
             author=item["user"]["login"],title=item["title"],version=version,
             head=item.get("head_sha"),updated=item.get("updated_at"))
     lines = [f"# {repo} 研究收件箱","",f"共 {len(rows)} 项，开放中 {sum(r['state']=='open' for r in rows.values())} 项。自动初筛只用于安排复核。",""]
+    lines.extend(field_index(rows))
     for row in sorted(rows.values(),key=lambda r:r["updated"] or "",reverse=True):
         n = row["number"]
         title = re.sub(r"[^\w .，。！？-]", " ",row["title"])[:90]

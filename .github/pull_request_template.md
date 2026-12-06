@@ -1,3 +1,7 @@
+Direction:
+
+<!-- 自定研究方向写在上一行。标题可加 [01] [06] 等多个领域编号，未填归 00。Name your direction above. Add field codes to the title. See README. -->
+
 ## 研究问题与物理依据 / Question and physical assumptions
 
 ## 基线版本与影响范围 / Base commit and scope
