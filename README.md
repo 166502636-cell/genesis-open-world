@@ -47,3 +47,18 @@ The bath uses 50³ cells at 200 µm, the chamber 40³ at 10 µm. They exchange h
 从 Git 克隆的干净副本运行 `python research.py submit`。它会执行物理基准、核对输出，生成本地 .research/submission.md。请检查内容，自行复制到 GitHub 的 Reproduction Issue。研究提案用 Physics 模板，代码变更提交 PR。只下载 ZIP 的读者也可运行 outer/check.py 并手动报告。
  
 From a clean Git checkout run `python research.py submit`. Review and paste .research/submission.md into a Reproduction issue. No automatic upload. See [维护与复核操作](docs/intake.md).
+## 选一个任务加入 / Join the first replication challenge
+
+| 你能投入的时间 | 第一个任务 | 如何获得反馈 |
+|---|---|---|
+| 5 分钟 | [检查一个模型假设](https://github.com/166502636-cell/genesis-open-world/issues/new?template=physics.md)，附上公开依据 | 在原帖讨论可验证的改动 |
+| 15 分钟 | 跑一次基准，提交 [复现记录或失败日志](https://github.com/166502636-cell/genesis-open-world/issues/new?template=reproduce.md) | 在 Actions 收件箱查看初筛 |
+| 一个周末 | 用另一种方法检验热流符号、步长收敛或量纲 | 关联 Issue 和 PR，记录独立复核结果 |
+
+参与者可以在报告末尾注明希望使用的公开署名，或选择匿名。阶段致谢按复现、发现错误、提供数据和方法改进分别记录。可复现的失败同样值得署名。请注明资料来源及授权范围。
+
+Choose a task above. Contributions include failed runs, independent checks and documented corrections. Tell us how you wish to be credited in release notes, or opt out.
+
+## License
+
+Original project code and simulation snapshot are distributed under [Apache-2.0](LICENSE). Third-party dependencies retain their own licenses. [CoolProp](https://coolprop.org/) supplies fluid properties. The numerical scenario uses assumed boundary parameters.
