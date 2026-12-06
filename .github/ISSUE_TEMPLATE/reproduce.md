@@ -1,11 +1,8 @@
 ---
 name: 复现结果 / Reproduction
-about: 报告独立运行结果、误差或失败 / Share a run or failure
+about: 提交数值结果或失败记录 / Report a run or failure
 title: "[Reproduction] "
 ---
-- 版本 / Commit
-- 平台、架构 / Platform and architecture
-- 命令 / Command
-- 耗时 / Wall time
-- 结果 / Paste outer/checks.json or a redacted error below
-- 差异和猜想 / Observations and hypotheses
+请保留标题前缀。将 python research.py submit 生成的 .research/submission.md 全文粘贴到下方。运行失败请贴去除私人路径后的错误。修订请编辑本帖正文。
+
+Keep the title prefix. Paste the entire generated submission here, including the JSON fences, or paste a redacted failure log. Edit this body to update the report.

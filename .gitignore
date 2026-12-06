@@ -6,3 +6,4 @@ outer/*.json
 outer/*.png
 *.part
 .env
+.research/

@@ -42,3 +42,8 @@ The bath uses 50³ cells at 200 µm, the chamber 40³ at 10 µm. They exchange h
 - **实测数据** 提交具有明确许可、几何、材料、传感器位置和同步边界记录的公开水相传热数据来源。
 
 [参与说明 / Contribution guide](CONTRIBUTING.md) · [物理假设](docs/physics-zh.md)
+## 研究成果回流 / Research inbox
+
+从 Git 克隆的干净副本运行 `python research.py submit`。它会执行物理基准、核对输出，生成本地 .research/submission.md。请检查内容，自行复制到 GitHub 的 Reproduction Issue。研究提案用 Physics 模板，代码变更提交 PR。只下载 ZIP 的读者也可运行 outer/check.py 并手动报告。
+ 
+From a clean Git checkout run `python research.py submit`. Review and paste .research/submission.md into a Reproduction issue. No automatic upload. See [维护与复核操作](docs/intake.md).

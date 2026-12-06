@@ -1,0 +1,40 @@
+name: Research inbox
+on:
+  issues:
+    types: [opened, edited, closed, reopened]
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, closed]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+concurrency:
+  group: research-inbox
+  cancel-in-progress: false
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Always use trusted default-branch code, never the contributor's head.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Read issues and PR metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 research.py sync --repo "$GITHUB_REPOSITORY"
+          cat ".research/$GITHUB_REPOSITORY/INBOX.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-inbox
+          path: |
+            .research/*/*/INBOX.md
+            .research/*/*/index.json
+          include-hidden-files: true
+          retention-days: 30

@@ -1,0 +1,11 @@
+## 研究问题与物理依据 / Question and physical assumptions
+
+## 基线版本与影响范围 / Base commit and scope
+
+## 独立对照、误差、耗时 / Control, errors and runtime
+
+## 失败结果、数据许可和回滚 / Failures, rights and rollback
+
+- [ ] 附可复现命令及完整结果
+- [ ] 标明模型适用范围和已知缺口
+- [ ] 等待维护者独立复跑和批准
