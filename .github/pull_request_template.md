@@ -13,3 +13,8 @@ Direction:
 - [ ] 附可复现命令及完整结果
 - [ ] 标明模型适用范围和已知缺口
 - [ ] 等待维护者独立复跑和批准
+
+### 阶段致谢（可选） / Optional release credit
+
+期望署名与分工，或填“不列名”。共同贡献者请先征得本人同意。公开提交账号仍可见。
+Preferred names and roles, or “opt out”. List collaborators with consent. Your GitHub account remains visible.

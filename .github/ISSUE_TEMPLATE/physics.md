@@ -12,3 +12,8 @@ Direction:
 - 独立验证方法 / Independent control
 - 数据来源和许可 / Source and license
 - 预计计算量 / Compute budget
+
+### 阶段致谢（可选） / Optional release credit
+
+期望署名与分工，或填“不列名”。共同贡献者请先征得本人同意。公开提交账号仍可见。
+Preferred names and roles, or “opt out”. List collaborators with consent. Your GitHub account remains visible.

@@ -10,3 +10,8 @@ Direction:
 请保留标题前缀。将 python research.py submit 生成的 .research/submission.md 全文粘贴到下方。运行失败请贴去除私人路径后的错误。修订请编辑本帖正文。
 
 Keep the title prefix. Paste the entire generated submission here, including the JSON fences, or paste a redacted failure log. Edit this body to update the report.
+
+### 阶段致谢（可选） / Optional release credit
+
+期望署名与分工，或填“不列名”。共同贡献者请先征得本人同意。公开提交账号仍可见。
+Preferred names and roles, or “opt out”. List collaborators with consent. Your GitHub account remains visible.

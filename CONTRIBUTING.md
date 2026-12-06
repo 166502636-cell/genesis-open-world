@@ -1,5 +1,7 @@
 # 参与研究 / Contributing
 
+欢迎从一个问题、一条反例或一次复现开始。提出新物理能力或申请升级时，请对照[世界模型标准](docs/world-standard.md)标明证据等级和适用条件。See the [world model standard](docs/world-standard.md) before claiming validation.
+
 ## 领域 → 自定方向 → 具体项目 / Field → Direction → Project
 
 1. 在[首页](README.md)选 00–06。标题用方括号标明领域，可组合，如 `[Physics] [01] [06] 接触热流的独立验证`。未标领域默认归入 00。复现报告保留最前面的 `[Reproduction]`，代码 PR 同样可带领域编号。

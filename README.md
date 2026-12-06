@@ -1,8 +1,35 @@
 # Genesis Open World
 
-**一台普通电脑能复现这片水域的热量和水量收支吗？** 我们在 1 厘米水域里模拟热传导、微弱浮力流、蒸发和凝结，并通过热接触连接一个独立的 400 微米微腔。第一项公开挑战是让不同机器从同一状态运行，核对热流方向、守恒误差和断点恢复。
+**如果我们只给定物理规律、初始条件和环境边界，一个世界能自己演化出什么？**
 
-**Can you reproduce this coupled bath on your computer?** This CPU benchmark couples a 10 mm bath to a separate 400 µm chamber through heat transfer. The first community task is to independently check flux direction, conservation and restart reproducibility.
+Genesis 是一项开放的长期研究计划。我们的目标是构建一个完整的数字物理世界，逐步把人类已知的物理科学纳入同一套可计算、可检验、可修正的世界模型。从引力与时空、量子现象与电磁相互作用，到材料、化学反应、流体与气候，每种理论都要说明自己在什么条件下有效，以及怎样和其他理论共同描述同一个世界。
+
+我们最终想追问，物质在持续交换能量的环境中，能否自发形成有边界、能维持自身的结构，甚至出现生命？这个问题仍然开放。即使没有出现预期现象，只要能找出哪条假设错了，世界模型就能向前走一步。
+
+**What can a world become if we specify only physical laws, initial conditions and boundaries?**
+
+Genesis is an open research effort to build a unified digital world encompassing known physics. We want theories from quantum physics to gravitation, materials and climate to interact within their tested domains. Our long-term question is whether self-maintaining structures and eventually life could arise without scripted outcomes. That question remains open.
+
+## 这个世界的标准 / World standards
+
+以现实中可以测量的结果检验模型。每一项物理能力都要回答四个问题。
+
+| 问题 / Question | 验收依据 / Evidence |
+|---|---|
+| **依据是什么？** What governs it? | 给出方程、单位、适用条件和来源。区分实测、文献、拟合与假设。Document laws, units, domains and parameter provenance. |
+| **如何与世界相连？** How does it interact? | 说明系统边界和交换量。跨域传递要在双方账目中对应，报告守恒残差。Specify fluxes and reconcile both sides of each interface. |
+| **现实能否推翻它？** What could falsify it? | 预先确定容差，用独立对照和未参与拟合的实测数据检验预测。Declare tolerances and test held-out observations. |
+| **别人能否复核？** Can others reproduce it? | 提供版本、输入、运行命令、误差、成本和失败记录。Publish reproducible inputs, costs, errors and failures. |
+
+物理规律决定演化。AI 可以学习物理关系、估计误差和加速计算。禁止把生存目标、指定行为或自动修复写进模型，再将结果称为自然涌现。
+
+AI may learn physical relations, estimate errors and accelerate computation. Scripted survival, behaviour or repair cannot count as evidence of emergence.
+
+[完整标准与验收流程 / Standards and evidence levels](docs/world-standard.md) · [发起研究 / Start a project](https://github.com/166502636-cell/genesis-open-world/issues/new/choose)
+
+**当前进度**　公开代码已提供热传递、浮力流和水汽交换的数值实验。不同区域目前只通过热量耦合。完整物理覆盖、长期自主维持和生命涌现均未实现。
+
+**Current status**　The public benchmark models heat transfer, buoyancy and vapour exchange. Its two domains exchange heat only. Full physics coverage, autonomous maintenance and emergent life remain research goals.
 
 ## 你想研究什么？ / Choose a field
 
@@ -24,9 +51,15 @@ Pick a field to start an issue. Name your own direction and ask a specific quest
 
 [浏览已有研究 / Browse issues](https://github.com/166502636-cell/genesis-open-world/issues?q=is%3Aissue) · [分类规则 / How to contribute](CONTRIBUTING.md) · [七个可选挑战 / Optional challenges](docs/research-tracks.md)
 
-![Reference simulation](docs/reference.png)
+## 首个公开验证案例 / First public benchmark
 
-## 五分钟上手 / Quick start
+热量从水域传入微腔时，一侧失去的能量是否等于另一侧得到的能量？如果中途保存再恢复计算，结果还一样吗？这个案例用两个可以独立检查的问题，检验未来各个物理模块都需要遵守的接口规则。
+
+Does energy leaving one domain enter the other? Does restarting change the trajectory? This experiment tests both properties at a shared thermal interface.
+
+![热交换基准模拟曲线 / Reference simulation](docs/reference.png)
+
+### 五分钟上手 / Quick start
 
 在仓库根目录使用 64 位 Python 3.10，建议创建独立虚拟环境。Use Python 3.10 in a clean environment. On Windows run the following in PowerShell.
 
@@ -48,24 +81,16 @@ python3.10 -m venv .venv
 
 A successful run exits with code 0. Compare outer/checks.json with the reference and open a reproduction issue. The benchmark writes local outputs only. You decide what to submit.
 
-## 实验与证据范围 / Scope
+### 结果能说明什么？ / What does a pass mean?
 
-基准从 v10 第 810 步开始，运行 40 步，共 24 毫秒模拟时间。第 16 步恢复后重跑余下 24 步，比较同一机器上的状态数组与历史。另跑降温凝结和断开热接触两个对照。参考结果中约 189 nJ 热量流向微腔。跨平台浮点差异应报告，数值门槛见 [check.py](outer/check.py)。
+基准从 v10 快照第 810 步出发，运行 40 步，在第 16 步保存并恢复，另做降温凝结和断开热接触两个对照。通过检查说明该版本在指定工况下满足[数值门槛](outer/check.py)。材料参数与真实边界仍需独立实测验证。[几何、参数与近似](docs/physics-zh.md)
 
-The bath uses 50³ cells at 200 µm, the chamber 40³ at 10 µm. They exchange heat only. The benchmark covers a short numerical trajectory. Physical calibration, long-term stability and autonomous maintenance remain open questions. The chamber starts from a fixed simulated snapshot, with no historical initialization dependency. [模型与假设](docs/physics-zh.md)
+The test compares uninterrupted and restarted trajectories and includes condensation and disconnected controls. Passing verifies numerical checks for this case. Physical calibration and long-term stability remain open.
 
-## 一起做研究 / Contribute
-
-- **复现实验** 在自己的电脑跑一次，提交机器架构、软件版本、完整误差和异常。优先征集 Linux 和 macOS 的独立结果。
-- **独立物理核算** 用解析双热容系统核查接触热流的符号、量纲和收敛性。欢迎用另一门语言实现。
-- **算力与性能** 固定输入和输出误差预算，报告耗时、峰值内存与加速前后的状态差异。
-- **实测数据** 提交具有明确许可、几何、材料、传感器位置和同步边界记录的公开水相传热数据来源。
-
-[参与说明 / Contribution guide](CONTRIBUTING.md) · [物理假设](docs/physics-zh.md)
 ## 研究成果回流 / Research inbox
 
 从 Git 克隆的干净副本运行 `python research.py submit`。它会执行物理基准、核对输出，生成本地 .research/submission.md。请检查内容，自行复制到 GitHub 的 Reproduction Issue。研究提案用 Physics 模板，代码变更提交 PR。只下载 ZIP 的读者也可运行 outer/check.py 并手动报告。
- 
+
 From a clean Git checkout run `python research.py submit`. Review and paste .research/submission.md into a Reproduction issue. No automatic upload. See [维护与复核操作](docs/intake.md).
 ## 选一个任务加入 / Join the first replication challenge
 
@@ -75,9 +100,15 @@ From a clean Git checkout run `python research.py submit`. Review and paste .res
 | 15 分钟 | 跑一次基准，提交 [复现记录或失败日志](https://github.com/166502636-cell/genesis-open-world/issues/new?template=reproduce.md) | 在 Actions 收件箱查看初筛 |
 | 一个周末 | 用另一种方法检验热流符号、步长收敛或量纲 | 关联 Issue 和 PR，记录独立复核结果 |
 
-参与者可以在报告末尾注明希望使用的公开署名，或选择匿名。阶段致谢按复现、发现错误、提供数据和方法改进分别记录。可复现的失败同样值得署名。请注明资料来源及授权范围。
+## 贡献与署名 / Credit
 
-Choose a task above. Contributions include failed runs, independent checks and documented corrections. Tell us how you wish to be credited in release notes, or opt out.
+提出理论、提供数据、复现实验、发现错误和提交代码都值得记录。即使结果推翻了我们的预测，也请保留证据。
+
+公开 Issue 和 PR 会显示提交账号。研究收件箱按同步时读取的 GitHub 用户名和原帖编号记录贡献。可在模板中填写希望在阶段致谢中使用的名字、共同贡献者及分工，或选择不列名。致谢由维护者核对，选择不列名不会隐藏 GitHub 公开记录。
+
+Public issues and PRs identify the submitting account. The inbox records the GitHub username and source number. For release acknowledgements, optionally list preferred names, roles and consenting collaborators, or opt out. This does not hide public GitHub activity.
+
+[参与说明 / Contributing](CONTRIBUTING.md) · [研究收件箱 / Research inbox](https://github.com/166502636-cell/genesis-open-world/actions/workflows/inbox.yml)
 
 ## License
 
