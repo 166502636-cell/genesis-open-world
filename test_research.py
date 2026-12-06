@@ -83,3 +83,22 @@ class Tests(unittest.TestCase):
             self.assertIn("01 基础物理 / Heat flow · #1 #2 · 多人参与",summary)
             self.assertIn("06 观测与科学验证 / Heat flow · #1",summary)
             self.assertNotIn("<script>",str(app.field_index({"1":dict(rows["1"],direction="<script>")})))
+
+    def test_first_contribution(self):
+        idea = dict(sample(), title="[Idea] Can light be isolated?", body="Why?", state="closed")
+        self.assertEqual(app.classify(idea)[0], "想法与疑问")
+        self.assertEqual(app.taxonomy(idea)[0], ["00"])
+        self.assertEqual(app.classify(dict(idea, pull_request={}))[0], "代码提案")
+        with tempfile.TemporaryDirectory() as tmp:
+            app.sync("test/first", [idea], Path(tmp))
+            row = json.loads((Path(tmp)/"test/first/index.json").read_bytes())["1"]
+            self.assertEqual((row["author"], row["state"], row["kind"]), ("demo", "closed", "想法与疑问"))
+        for path in ("README.md", "docs/start.md", "docs/run.md", "docs/capabilities.md"):
+            doc = app.ROOT/path
+            for url in app.re.findall(r"\]\(([^)]+)\)",doc.read_text(encoding="utf8")):
+                if url.startswith("https://"):
+                    if "?template=" in url:
+                        name = url.split("?template=")[1].split("&")[0]
+                        self.assertTrue((app.ROOT/".github/ISSUE_TEMPLATE"/name).is_file(), url)
+                elif not url.startswith("#"):
+                    self.assertTrue((doc.parent/url.split("#")[0]).is_file(), url)

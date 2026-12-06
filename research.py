@@ -102,6 +102,8 @@ def validate(report):
 def classify(item):
     if "pull_request" in item:
         return "代码提案", "审查差异、独立复跑与分支检查", None
+    if item["title"].lower().startswith("[idea]"):
+        return "想法与疑问", "等待讨论，尚未作为实验验证", None
     if not item["title"].lower().startswith("[reproduction]"):
         return "研究提案", "核查来源、授权和可检验预测", None
     try:

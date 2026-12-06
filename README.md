@@ -10,6 +10,25 @@ Genesis 是一项开放的长期研究计划。我们的目标是构建一个完
 
 Genesis is an open research effort to build a unified digital world encompassing known physics. We want theories from quantum physics to gravitation, materials and climate to interact within their tested domains. Our long-term question is whether self-maintaining structures and eventually life could arise without scripted outcomes. That question remains open.
 
+## 第一次来？带着一个问题就能加入 / Start here
+
+**只用手机和一个 AI 也能参与。** 不必先读懂代码。复制下面这段话给你常用的 AI，把最后一句换成自己的观察。
+
+```text
+我想参与 Genesis 开放研究。请用日常语言帮我把一个疑问变成可检查的问题。
+项目 https://github.com/166502636-cell/genesis-open-world
+先读 docs/start.md 和 docs/capabilities.md。读不到就告诉我，请我粘贴相关内容。
+先问我一个问题，等我回答后，分开写项目已有证据、我的猜想、怎样检查、什么结果会推翻猜想。
+最后给我一条简短的 [Idea] 标题和可粘贴的正文。不要虚构实验、引用或查重结果，不要替我发布。
+我的观察或兴趣是……
+```
+
+1. [看一个完整例子，或复制离线资料](docs/start.md) · [看看世界目前能做什么](docs/capabilities.md)
+2. [查有没有人提过](https://github.com/166502636-cell/genesis-open-world/issues?q=is%3Aissue) → [提交一个想法](https://github.com/166502636-cell/genesis-open-world/issues/new?template=idea.md)。登录 GitHub，检查内容后再公开。无需下载、写代码或提供 API 密钥。
+3. 想亲自试一次？[在自己的 GitHub 副本运行实验](docs/run.md) · [给编程助手的指令](docs/start.md#coding)
+
+**English** · [Copy an AI prompt or see a worked example](docs/start.md#english) · [Explore evidence](docs/capabilities.md) · [Share an idea](https://github.com/166502636-cell/genesis-open-world/issues/new?template=idea.md) · [Run in the cloud](docs/run.md)
+
 ## 这个世界的标准 / World standards
 
 以现实中可以测量的结果检验模型。每一项物理能力都要回答四个问题。
